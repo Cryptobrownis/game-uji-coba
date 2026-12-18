@@ -1,1354 +1,295 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101722">
-<meta name="description" content="Life Simulator - Jalani kehidupan virtualmu!">
-<title>LIFE.SIM - Pixel Life</title>
-
+<meta name="theme-color" content="#111827">
+<meta name="description" content="LIFE.SIM — simulasi kehidupan retro. Bangun karier, beli rumah, dan bentuk keluarga.">
+<title>LIFE.SIM — Home & Family Update</title>
 <style>
-:root {
-  --bg:#101722;
-  --panel:#192536;
-  --line:#34465d;
-  --text:#f4f2e9;
-  --muted:#aab7c7;
-  --mint:#9be7b0;
-  --gold:#ffd166;
-  --pink:#ff8e9e;
-  --blue:#83c8ff;
-  --purple:#c2a2ff;
-}
-
-* {
-  box-sizing:border-box;
-}
-
-body {
-  margin:0;
-  min-height:100vh;
-  padding:15px 10px 25px;
-  background:radial-gradient(circle at top,#25354a 0,#101722 50%);
-  color:var(--text);
-  font-family:monospace;
-}
-
-button {
-  font:inherit;
-  cursor:pointer;
-  touch-action:manipulation;
-}
-
-.app {
-  width:min(100%,620px);
-  margin:auto;
-}
-
-.topbar {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin-bottom:14px;
-}
-
-.logo {
-  margin:0;
-  color:var(--mint);
-  font-size:clamp(20px,5vw,28px);
-  letter-spacing:2px;
-}
-
-.music-btn {
-  padding:12px;
-  background:#30435a;
-  color:white;
-  border:1px solid #526780;
-  border-radius:6px;
-  font-weight:bold;
-}
-
-.music-btn.active {
-  color:#14231a;
-  background:var(--mint);
-}
-
-.card {
-  background:#192536;
-  border:2px solid var(--line);
-  border-radius:10px;
-  padding:14px;
-  margin-bottom:12px;
-  box-shadow:0 4px 0 #080d14;
-}
-
-.hero {
-  display:grid;
-  grid-template-columns:110px 1fr;
-  gap:14px;
-  align-items:center;
-}
-
-.avatar {
-  aspect-ratio:1;
-  display:grid;
-  place-items:center;
-  background:#294057;
-  border:3px solid #51647c;
-  border-radius:8px;
-  font-size:65px;
-}
-
-.name {
-  color:var(--gold);
-  margin:5px 0;
-  font-size:21px;
-}
-
-.job {
-  color:var(--mint);
-  font-size:12px;
-}
-
-.info {
-  display:flex;
-  justify-content:space-between;
-  margin-top:7px;
-  color:var(--muted);
-  font-size:11px;
-}
-
-.info strong {
-  color:white;
-}
-
-.title {
-  color:var(--mint);
-  font-size:13px;
-  margin:0 0 14px;
-}
-
-.stats {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:13px;
-}
-
-.stat-label {
-  display:flex;
-  justify-content:space-between;
-  color:var(--muted);
-  font-size:10px;
-  margin-bottom:5px;
-}
-
-.stat-label b {
-  color:white;
-}
-
-.bar {
-  height:9px;
-  background:#0c1420;
-  border:1px solid #40516a;
-  border-radius:3px;
-  overflow:hidden;
-}
-
-.fill {
-  width:50%;
-  height:100%;
-  background:var(--mint);
-  transition:width .2s;
-}
-
-.health {background:var(--pink)}
-.energy {background:var(--gold)}
-.happy {background:var(--purple)}
-.hunger {background:var(--blue)}
-.intel {background:#7dd8d1}
-.fitness {background:#8fd69b}
-
-.money-label {
-  color:var(--muted);
-  font-size:11px;
-}
-
-.money {
-  color:var(--gold);
-  font-size:27px;
-  font-weight:bold;
-  margin-top:5px;
-}
-
-.day {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-
-.day-number {
-  font-size:17px;
-  margin-top:5px;
-}
-
-.pips {
-  display:flex;
-  gap:6px;
-}
-
-.pip {
-  width:14px;
-  height:14px;
-  border:2px solid #718198;
-  background:#101824;
-  border-radius:2px;
-}
-
-.pip.used {
-  background:var(--mint);
-}
-
-.actions {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-}
-
-.action {
-  min-height:98px;
-  padding:11px;
-  text-align:left;
-  border:2px solid #43566d;
-  border-radius:7px;
-  color:white;
-  background:linear-gradient(180deg,#2a3c53,#203047);
-  box-shadow:0 4px 0 #0a111a;
-}
-
-.action:active {
-  transform:translateY(3px);
-  box-shadow:0 1px 0 #0a111a;
-}
-
-.action:disabled {
-  opacity:.4;
-  cursor:not-allowed;
-}
-
-.action-icon {
-  display:block;
-  font-size:24px;
-  margin-bottom:7px;
-}
-
-.action strong {
-  display:block;
-  font-size:12px;
-  margin-bottom:5px;
-}
-
-.action small {
-  display:block;
-  color:var(--muted);
-  font-size:9px;
-  line-height:1.5;
-}
-
-.bottom-buttons {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:9px;
-  margin-top:14px;
-}
-
-.main-btn,.sub-btn {
-  min-height:48px;
-  padding:11px 8px;
-  border:0;
-  border-radius:6px;
-  font-size:11px;
-  font-weight:bold;
-}
-
-.main-btn {
-  background:var(--mint);
-  color:#14231a;
-  box-shadow:0 4px 0 #4e9c72;
-}
-
-.sub-btn {
-  background:#30435a;
-  color:white;
-  box-shadow:0 4px 0 #152337;
-}
-
-.log {
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  max-height:190px;
-  overflow:auto;
-  font-size:11px;
-}
-
-.log-entry {
-  display:flex;
-  gap:10px;
-  align-items:center;
-  line-height:1.5;
-}
-
-.log-icon {
-  width:30px;
-  height:30px;
-  display:grid;
-  place-items:center;
-  background:#101a27;
-  border:1px solid #394c63;
-  border-radius:5px;
-}
-
-.footer {
-  text-align:center;
-  color:var(--muted);
-  font-size:9px;
-  line-height:1.7;
-  margin-top:16px;
-}
-
-.modal-bg {
-  position:fixed;
-  inset:0;
-  z-index:10;
-  background:#000c;
-  display:grid;
-  place-items:center;
-  padding:18px;
-}
-
-.modal-bg[hidden] {
-  display:none;
-}
-
-.modal {
-  width:min(100%,400px);
-  padding:22px;
-  border:2px solid #526780;
-  border-radius:10px;
-  background:#1c2a3d;
-  text-align:center;
-}
-
-.modal-icon {
-  font-size:42px;
-}
-
-.modal h2 {
-  color:var(--mint);
-}
-
-.modal p {
-  color:#c0cbd7;
-  font-size:12px;
-  line-height:1.7;
-}
-
-.modal button {
-  width:100%;
-  margin-top:10px;
-}
-
-@media(max-width:380px) {
-  .hero {
-    grid-template-columns:85px 1fr;
-  }
-  .avatar {
-    font-size:48px;
-  }
-  .card {
-    padding:11px;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  * {
-    transition:none!important;
-  }
-}
+:root{--bg:#101722;--panel:#1b293b;--panel2:#22354b;--line:#3a5069;--text:#f4f2e9;--muted:#aab7c7;--mint:#9be7b0;--gold:#ffd166;--pink:#ff91a4;--blue:#83c8ff;--purple:#c7a7ff;--shadow:#080e17}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:14px 10px 30px;background:radial-gradient(circle at top,#263a52 0,#101722 54%);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.app{width:min(100%,650px);margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 14px}.logo{margin:0;color:var(--mint);font-size:clamp(21px,5vw,29px);letter-spacing:2px;text-shadow:3px 3px #345a48}.top-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.top-btn{border:1px solid #526780;border-radius:7px;background:#30435a;color:white;padding:10px 11px;font:inherit;font-size:11px;font-weight:700;cursor:pointer;touch-action:manipulation}.top-btn.active{background:var(--mint);color:#14231a}.card{background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 4px 0 var(--shadow)}.hero{display:grid;grid-template-columns:100px 1fr;gap:14px;align-items:center}.avatar{aspect-ratio:1;display:grid;place-items:center;background:#2c435b;border:3px solid #61758d;border-radius:8px;font-size:59px}.eyebrow{font-size:10px;color:var(--muted);letter-spacing:1px}.name{font-size:21px;color:var(--gold);margin:5px 0}.job{font-size:12px;color:var(--mint);margin:0 0 7px}.info{display:flex;justify-content:space-between;gap:8px;margin-top:5px;color:var(--muted);font-size:11px}.info b{color:white}.section-title{margin:0 0 12px;color:var(--mint);font-size:13px;letter-spacing:.5px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:13px}.stat-label{display:flex;justify-content:space-between;gap:5px;margin-bottom:5px;color:var(--muted);font-size:10px}.stat-label b{color:#fff}.bar{height:9px;overflow:hidden;background:#0c1420;border:1px solid #40516a;border-radius:3px}.fill{height:100%;width:50%;background:var(--mint);transition:width .2s}.fill.health{background:var(--pink)}.fill.energy{background:var(--gold)}.fill.happy{background:var(--purple)}.fill.hunger{background:var(--blue)}.fill.intel{background:#7dd8d1}.fill.fitness{background:#8fd69b}.economy{display:grid;grid-template-columns:1fr 1fr;gap:10px}.moneybox{padding:11px;border:1px solid var(--line);border-radius:7px;background:#111d2a}.money-label{font-size:10px;color:var(--muted)}.money{margin-top:5px;color:var(--gold);font-weight:800;font-size:20px;overflow-wrap:anywhere}.day{display:flex;justify-content:space-between;align-items:center;gap:12px}.day-number{font-size:15px;margin-top:5px}.pips{display:flex;gap:6px;margin-top:7px}.pip{width:14px;height:14px;border:2px solid #718198;background:#101824;border-radius:2px}.pip.used{background:var(--mint)}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.action{min-height:94px;padding:10px;text-align:left;border:2px solid #43566d;border-radius:7px;color:white;background:linear-gradient(180deg,#2a3c53,#203047);box-shadow:0 4px 0 #0a111a;font:inherit;cursor:pointer;touch-action:manipulation}.action:active,.main-btn:active,.sub-btn:active{transform:translateY(2px)}.action:disabled,.main-btn:disabled,.sub-btn:disabled{opacity:.42;cursor:not-allowed}.action-icon{display:block;font-size:23px;margin-bottom:6px}.action strong{display:block;font-size:12px;margin-bottom:4px}.action small{display:block;color:var(--muted);font-size:9px;line-height:1.45}.action.special{border-color:#7c6a9f;background:linear-gradient(180deg,#493b60,#322b4b)}.bottom-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}.main-btn,.sub-btn{min-height:46px;padding:10px 8px;border:0;border-radius:6px;font:inherit;font-size:11px;font-weight:700;cursor:pointer;touch-action:manipulation}.main-btn{background:var(--mint);color:#14231a;box-shadow:0 4px 0 #4e9c72}.sub-btn{background:#30435a;color:white;box-shadow:0 4px 0 #152337}.house-grid{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center}.house-emoji{display:grid;place-items:center;aspect-ratio:1;border-radius:8px;background:#2a4058;border:2px solid #536a84;font-size:43px}.house-name{font-size:16px;color:var(--gold);font-weight:bold;margin:3px 0}.muted{color:var(--muted);font-size:10px;line-height:1.6}.progress-line{height:8px;background:#0c1420;border:1px solid #40516a;border-radius:6px;overflow:hidden;margin:8px 0}.progress-line>div{height:100%;background:var(--purple)}.family-head{display:flex;align-items:center;gap:12px}.family-emoji{width:60px;height:60px;display:grid;place-items:center;border-radius:8px;background:#2a4058;border:2px solid #536a84;font-size:31px;flex:none}.family-name{font-size:15px;color:var(--gold);font-weight:bold;margin:4px 0}.family-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.small-action{min-height:43px;padding:9px 7px;border:1px solid #586d86;border-radius:6px;color:white;background:#2a3e55;font:inherit;font-size:10px;font-weight:700;cursor:pointer;touch-action:manipulation}.small-action:disabled{opacity:.4;cursor:not-allowed}.small-action.primary{background:#4b3d65;border-color:#8b75af}.family-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.mini-stat{padding:8px;border-radius:6px;background:#111d2a;border:1px solid var(--line);font-size:10px;color:var(--muted)}.mini-stat b{display:block;color:white;font-size:14px;margin-top:4px}.log{display:flex;flex-direction:column;gap:9px;max-height:190px;overflow:auto;font-size:10px}.log-entry{display:flex;gap:9px;align-items:center;line-height:1.5}.log-icon{width:29px;height:29px;display:grid;place-items:center;flex:none;background:#101a27;border:1px solid #394c63;border-radius:5px;font-size:15px}.log-entry small{display:block;color:#8699ad;font-size:9px}.footer{text-align:center;color:var(--muted);font-size:9px;line-height:1.7;margin-top:16px}.modal-bg{position:fixed;inset:0;z-index:10;background:#000c;display:grid;place-items:center;padding:18px}.modal-bg[hidden]{display:none}.modal{width:min(100%,410px);padding:21px;border:2px solid #526780;border-radius:10px;background:#1c2a3d;text-align:center;box-shadow:0 10px 40px #0009}.modal-icon{font-size:42px}.modal h2{color:var(--mint);font-size:19px}.modal p{color:#c0cbd7;font-size:12px;line-height:1.7}.modal button{width:100%;margin-top:9px}.notice{margin-top:8px;color:var(--muted);font-size:9px;line-height:1.5}
+.setup-bg{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:#070d16ed;overflow:auto}
+.setup-bg[hidden]{display:none}
+.setup-card{width:min(100%,430px);max-height:94dvh;overflow:auto;padding:20px;border:2px solid #5a718c;border-radius:12px;background:#1b293b;box-shadow:0 14px 44px #000b}
+.setup-card h2{margin:0 0 7px;color:var(--mint);font-size:21px}
+.setup-card>p{margin:0 0 17px;color:var(--muted);font-size:11px;line-height:1.6}
+.setup-label{display:block;margin:13px 0 7px;color:#e7eef7;font-size:11px;font-weight:700}
+.setup-input,.setup-select{width:100%;min-height:45px;padding:10px 12px;border:1px solid #526780;border-radius:7px;background:#101d2b;color:white;font:inherit;font-size:14px;outline:none}
+.setup-input:focus,.setup-select:focus{border-color:var(--mint);box-shadow:0 0 0 2px #9be7b033}
+.avatar-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:9px}
+.avatar-choice{aspect-ratio:1;min-width:0;border:2px solid #526780;border-radius:8px;background:#263b52;color:white;font-size:clamp(24px,7vw,32px);cursor:pointer;touch-action:manipulation}
+.avatar-choice.selected{border-color:var(--mint);background:#365b4b;box-shadow:0 0 0 2px #9be7b044}
+.setup-error{min-height:16px;margin-top:7px;color:#ff9aa9;font-size:10px}
+@media(max-width:390px){.topbar{align-items:flex-start}.top-actions{max-width:205px}.setup-card{padding:16px}}@media(max-width:390px){.hero{grid-template-columns:82px 1fr;gap:10px}.avatar{font-size:48px}.card{padding:11px}.money{font-size:17px}.top-btn{padding:9px 8px;font-size:10px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-
 <body>
-
 <main class="app">
-
   <header class="topbar">
     <h1 class="logo">LIFE.SIM</h1>
-    <button class="music-btn" id="musicBtn">
-      ♫ MUSIK OFF
-    </button>
+    <div class="top-actions">
+      <button class="top-btn" id="characterBtn" type="button">✏️ KARAKTER</button>
+      <button class="top-btn" id="musicBtn" type="button" aria-pressed="false">♫ MUSIK OFF</button>
+      <button class="top-btn" id="shareTop" type="button">↗ SHARE</button>
+    </div>
   </header>
 
   <section class="card hero">
     <div class="avatar" id="avatar">🧑🏻</div>
-
     <div>
-      <small>YOUR VIRTUAL LIFE</small>
+      <div class="eyebrow">YOUR VIRTUAL LIFE</div>
       <h2 class="name" id="playerName">Alex</h2>
       <p class="job" id="job">🌱 Pencari kerja</p>
-
-      <div class="info">
-        <span>Usia</span>
-        <strong id="age">18 tahun</strong>
-      </div>
-
-      <div class="info">
-        <span>Pendidikan</span>
-        <strong id="education">SMA</strong>
-      </div>
-
-      <div class="info">
-        <span>Pengalaman</span>
-        <strong id="xp">0 XP</strong>
-      </div>
+      <div class="info"><span>Gender</span><b id="gender">Laki-laki</b></div>
+      <div class="info"><span>Usia</span><b id="age">18 tahun</b></div>
+      <div class="info"><span>Pendidikan</span><b id="education">SMA</b></div>
+      <div class="info"><span>Pengalaman</span><b id="xp">0 XP</b></div>
     </div>
   </section>
 
   <section class="card">
-    <h3 class="title">STATUS KARAKTER</h3>
-
+    <h3 class="section-title">STATUS KARAKTER</h3>
     <div class="stats">
-
-      <div>
-        <div class="stat-label">
-          ❤️ Kesehatan <b id="healthValue">100</b>
-        </div>
-        <div class="bar">
-          <div class="fill health" id="healthBar"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="stat-label">
-          ⚡ Energi <b id="energyValue">80</b>
-        </div>
-        <div class="bar">
-          <div class="fill energy" id="energyBar"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="stat-label">
-          😊 Bahagia <b id="happyValue">70</b>
-        </div>
-        <div class="bar">
-          <div class="fill happy" id="happyBar"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="stat-label">
-          🍗 Kenyang <b id="hungerValue">75</b>
-        </div>
-        <div class="bar">
-          <div class="fill hunger" id="hungerBar"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="stat-label">
-          🧠 Pengetahuan <b id="intelValue">20</b>
-        </div>
-        <div class="bar">
-          <div class="fill intel" id="intelBar"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="stat-label">
-          💪 Kebugaran <b id="fitnessValue">20</b>
-        </div>
-        <div class="bar">
-          <div class="fill fitness" id="fitnessBar"></div>
-        </div>
-      </div>
-
+      <div><div class="stat-label">❤️ Kesehatan <b id="healthValue">100</b></div><div class="bar"><div class="fill health" id="healthBar"></div></div></div>
+      <div><div class="stat-label">⚡ Energi <b id="energyValue">80</b></div><div class="bar"><div class="fill energy" id="energyBar"></div></div></div>
+      <div><div class="stat-label">😊 Bahagia <b id="happyValue">70</b></div><div class="bar"><div class="fill happy" id="happyBar"></div></div></div>
+      <div><div class="stat-label">🍗 Kenyang <b id="hungerValue">75</b></div><div class="bar"><div class="fill hunger" id="hungerBar"></div></div></div>
+      <div><div class="stat-label">🧠 Pengetahuan <b id="intelValue">20</b></div><div class="bar"><div class="fill intel" id="intelBar"></div></div></div>
+      <div><div class="stat-label">💪 Kebugaran <b id="fitnessValue">20</b></div><div class="bar"><div class="fill fitness" id="fitnessBar"></div></div></div>
     </div>
   </section>
 
-  <section class="card">
-    <div class="money-label">💰 UANG TABUNGAN</div>
-    <div class="money" id="money">Rp 500.000</div>
+  <section class="card economy">
+    <div class="moneybox"><div class="money-label">💰 UANG TABUNGAN</div><div class="money" id="money">Rp 500.000</div></div>
+    <div class="moneybox"><div class="money-label">📅 TANGGAL SIMULASI</div><div class="money" id="day" style="font-size:15px">Hari 1 · Senin</div></div>
   </section>
 
   <section class="card day">
-    <div>
-      <small>PERJALANAN HIDUP</small>
-      <div class="day-number" id="day">Hari 1 · Senin</div>
-    </div>
+    <div><div class="eyebrow">JATAH AKSI HARI INI</div><div class="muted" id="actionText">5 aksi tersisa</div></div>
+    <div><div class="eyebrow">ENERGI HARIAN</div><div class="pips" id="pips"><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i></div></div>
+  </section>
 
-    <div>
-      <small>AKSI TERSISA</small>
-      <div class="pips" id="pips">
-        <i class="pip"></i>
-        <i class="pip"></i>
+  <section class="card">
+    <h3 class="section-title">AKTIVITAS SEHARI-HARI</h3>
+    <div class="actions">
+      <button class="action" data-action="work" type="button"><span class="action-icon">💼</span><strong>Bekerja</strong><small>+ Uang dan XP<br>Energi -20</small></button>
+      <button class="action" data-action="study" type="button"><span class="action-icon">📚</span><strong>Belajar</strong><small>+ Pengetahuan<br>Biaya Rp25.000</small></button>
+      <button class="action" data-action="social" type="button"><span class="action-icon">🧋</span><strong>Bersosialisasi</strong><small>+ Kebahagiaan<br>Biaya Rp20.000</small></button>
+      <button class="action" data-action="exercise" type="button"><span class="action-icon">🏃</span><strong>Olahraga</strong><small>+ Kesehatan<br>Energi -25</small></button>
+      <button class="action" data-action="eat" type="button"><span class="action-icon">🍜</span><strong>Makan</strong><small>+ Kenyang dan energi<br>Biaya Rp15.000</small></button>
+      <button class="action" data-action="rest" type="button"><span class="action-icon">🎮</span><strong>Hiburan</strong><small>+ Kebahagiaan<br>Biaya Rp10.000</small></button>
+    </div>
+    <div class="bottom-buttons">
+      <button class="main-btn" id="sleepBtn" type="button">🌙 TIDUR & LANJUT HARI</button>
+      <button class="sub-btn" id="shareBtn" type="button">↗ BAGIKAN GAME</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3 class="section-title">🏡 RUMAH & PROPERTI</h3>
+    <div class="house-grid">
+      <div class="house-emoji" id="houseEmoji">🛏️</div>
+      <div><div class="eyebrow">TEMPAT TINGGAL SAAT INI</div><div class="house-name" id="houseName">Kos Sederhana</div><div class="muted" id="houseDesc">Tempat sederhana untuk memulai hidup.</div><div class="muted" id="houseValue">Belum memiliki rumah sendiri.</div></div>
+    </div>
+    <div class="progress-line"><div id="houseProgress" style="width:0%"></div></div>
+    <div class="muted" id="nextHouseText">Target berikutnya: Rumah Kecil — Rp10.000.000</div>
+    <button class="main-btn" id="houseBtn" type="button" style="width:100%;margin-top:11px">🏠 BELI / UPGRADE RUMAH</button>
+    <div class="notice">Rumah yang lebih baik memberikan bonus pemulihan energi saat tidur. Biaya perawatan properti dibayar setiap 30 hari.</div>
+  </section>
+
+  <section class="card">
+    <h3 class="section-title">💞 HUBUNGAN & KELUARGA</h3>
+    <div class="family-head">
+      <div class="family-emoji" id="partnerEmoji">💗</div>
+      <div style="min-width:0;flex:1">
+        <div class="eyebrow" id="relationshipStatus">STATUS: LAJANG</div>
+        <div class="family-name" id="partnerName">Belum memiliki pasangan</div>
+        <div class="muted" id="familyDescription">Bangun hubungan saat kamu siap.</div>
       </div>
     </div>
+    <div class="family-stats">
+      <div class="mini-stat">💕 Kedekatan<b id="loveValue">0 / 100</b></div>
+      <div class="mini-stat">👶 Anak<b id="childValue">0 anak</b></div>
+    </div>
+    <div class="progress-line"><div id="loveProgress" style="width:0%"></div></div>
+    <div class="family-actions">
+      <button class="small-action" id="meetBtn" type="button">👋 KENALAN</button>
+      <button class="small-action" id="dateBtn" type="button">🌹 KENCAN</button>
+      <button class="small-action primary" id="proposeBtn" type="button">💍 MELAMAR</button>
+      <button class="small-action" id="familyTimeBtn" type="button">🏡 WAKTU KELUARGA</button>
+      <button class="small-action" id="childBtn" type="button" style="grid-column:1/-1">🍼 MEMILIKI ANAK</button>
+    </div>
+    <div class="notice">Hubungan dibangun melalui aktivitas. Menikah memerlukan usia minimal 20 tahun dan kedekatan 80. Anak memerlukan pernikahan dan tabungan cukup.</div>
   </section>
 
   <section class="card">
-    <h3 class="title">PILIH AKTIVITAS</h3>
-
-    <div class="actions">
-
-      <button class="action" data-action="work">
-        <span class="action-icon">💼</span>
-        <strong>Bekerja</strong>
-        <small>+ Uang dan XP<br>Energi -20</small>
-      </button>
-
-      <button class="action" data-action="study">
-        <span class="action-icon">📚</span>
-        <strong>Belajar</strong>
-        <small>+ Pengetahuan<br>Biaya Rp25.000</small>
-      </button>
-
-      <button class="action" data-action="social">
-        <span class="action-icon">🧋</span>
-        <strong>Bersosialisasi</strong>
-        <small>+ Kebahagiaan<br>Biaya Rp20.000</small>
-      </button>
-
-      <button class="action" data-action="exercise">
-        <span class="action-icon">🏃</span>
-        <strong>Olahraga</strong>
-        <small>+ Kesehatan<br>Energi -25</small>
-      </button>
-
-      <button class="action" data-action="eat">
-        <span class="action-icon">🍜</span>
-        <strong>Makan</strong>
-        <small>+ Kenyang dan energi<br>Biaya Rp15.000</small>
-      </button>
-
-      <button class="action" data-action="rest">
-        <span class="action-icon">🎮</span>
-        <strong>Hiburan</strong>
-        <small>+ Kebahagiaan<br>Biaya Rp10.000</small>
-      </button>
-
-    </div>
-
-    <div class="bottom-buttons">
-      <button class="main-btn" id="sleepBtn">
-        🌙 TIDUR & LANJUT HARI
-      </button>
-
-      <button class="sub-btn" id="shareBtn">
-        ↗ BAGIKAN GAME
-      </button>
-    </div>
-  </section>
-
-  <section class="card">
-    <h3 class="title">CATATAN HARIAN</h3>
+    <h3 class="section-title">📜 CATATAN KEHIDUPAN</h3>
     <div class="log" id="log"></div>
   </section>
-
-  <p class="footer">
-    LIFE.SIM — Hidup virtual, pilihanmu sendiri.<br>
-    Progress otomatis tersimpan di perangkat.
-  </p>
-
+  <p class="footer">LIFE.SIM — HOME & FAMILY UPDATE<br>Progress otomatis tersimpan di browser perangkat ini.</p>
 </main>
 
+<div class="setup-bg" id="setupBg" hidden>
+  <section class="setup-card" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+    <h2 id="setupTitle">Buat Karaktermu</h2>
+    <p id="setupDescription">Tentukan nama, gender, dan avatar. Inilah awal perjalanan hidup virtualmu.</p>
+
+    <label class="setup-label" for="characterNameInput">NAMA KARAKTER</label>
+    <input class="setup-input" id="characterNameInput" type="text" maxlength="18" autocomplete="nickname" placeholder="Masukkan nama...">
+
+    <label class="setup-label" for="characterGender">PILIH GENDER</label>
+    <select class="setup-select" id="characterGender">
+      <option value="male">Laki-laki</option>
+      <option value="female">Perempuan</option>
+      <option value="other">Non-biner / lainnya</option>
+    </select>
+
+    <label class="setup-label">PILIH AVATAR</label>
+    <div class="muted">Pilih karakter dan variasi penampilan yang kamu suka.</div>
+    <div class="avatar-grid" id="avatarChoices"></div>
+    <div class="setup-error" id="setupError" aria-live="polite"></div>
+
+    <button class="main-btn" id="saveCharacterBtn" type="button" style="width:100%;min-height:48px">MULAI PERJALANAN</button>
+    <div class="notice">Kamu bisa mengganti nama, gender, dan avatar kapan saja lewat tombol KARAKTER.</div>
+  </section>
+</div>
+
 <div class="modal-bg" id="modalBg" hidden>
-  <div class="modal">
-    <div class="modal-icon" id="modalIcon">🌟</div>
-    <h2 id="modalTitle">Selamat datang!</h2>
-    <p id="modalText"></p>
-    <button class="main-btn" id="modalButton">
-      LANJUTKAN
-    </button>
-  </div>
+  <div class="modal"><div class="modal-icon" id="modalIcon">🌟</div><h2 id="modalTitle">Informasi</h2><p id="modalText"></p><button class="main-btn" id="modalButton" type="button">LANJUTKAN</button></div>
 </div>
 
 <script>
-(() => {
-'use strict';
-
-// ==================================
-// 1. DATA AWAL PERMAINAN
-// ==================================
-
-const SAVE_KEY = 'lifeSimSave_v1';
-
-const days = [
-  'Senin','Selasa','Rabu','Kamis',
-  'Jumat','Sabtu','Minggu'
+(()=>{'use strict';
+const SAVE_KEY='lifeSimSave_v1';
+const days=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
+const houses=[
+ {name:'Kos Sederhana',emoji:'🛏️',desc:'Tempat sederhana untuk memulai hidup.',price:0,upkeep:0,bonus:0},
+ {name:'Rumah Kecil',emoji:'🏠',desc:'Rumah mungil milik sendiri. Awal yang nyaman.',price:10000000,upkeep:50000,bonus:8},
+ {name:'Rumah Nyaman',emoji:'🏡',desc:'Rumah lebih luas untuk hidup bersama keluarga.',price:35000000,upkeep:120000,bonus:15},
+ {name:'Rumah Mewah',emoji:'🏰',desc:'Rumah impian dengan ruang untuk semua.',price:100000000,upkeep:300000,bonus:23}
 ];
-
-const defaults = {
-  name:'Alex',
-  age:18,
-  day:1,
-  money:500000,
-  health:100,
-  energy:80,
-  happy:70,
-  hunger:75,
-  intel:20,
-  fitness:20,
-  xp:0,
-  education:'SMA',
-  actions:2,
-  log:[],
-  alive:true
+const ACTIONS_PER_DAY=5;
+const genderLabels={male:'Laki-laki',female:'Perempuan',other:'Non-biner / lainnya'};
+const avatarSets={
+ male:['👨🏻','👨🏼','👨🏽','👨🏾','👨🏿','👨🏻‍💻','👨🏻‍🎓','👨🏻‍🚀','👨🏻‍🍳','👨🏻‍🎤'],
+ female:['👩🏻','👩🏼','👩🏽','👩🏾','👩🏿','👩🏻‍💻','👩🏻‍🎓','👩🏻‍🚀','👩🏻‍🍳','👩🏻‍🎤'],
+ other:['🧑🏻','🧑🏼','🧑🏽','🧑🏾','🧑🏿','🧑🏻‍💻','🧑🏻‍🎓','🧑🏻‍🚀','🧑🏻‍🍳','🧑🏻‍🎤']
 };
-
-const $ = id => document.getElementById(id);
-
-let game = loadGame();
-
-function loadGame() {
-  try {
-    const saved = JSON.parse(
-      localStorage.getItem(SAVE_KEY)
-    );
-
-    return saved
-      ? {...defaults,...saved}
-      : {...defaults,log:[]};
-
-  } catch(e) {
-    return {...defaults,log:[]};
+const defaults={name:'Alex',gender:'male',avatar:'👨🏻',profileCreated:false,age:18,day:1,money:500000,health:100,energy:80,happy:70,hunger:75,intel:20,fitness:20,xp:0,education:'SMA',actions:ACTIONS_PER_DAY,log:[],alive:true,houseLevel:0,partnerName:'',partnerGender:'',love:0,married:false,children:0,gameVersion:2};
+const $=id=>document.getElementById(id);
+function loadGame(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(SAVE_KEY));
+  if(!saved)return {...defaults,log:[]};
+  const loaded={...defaults,...saved,log:Array.isArray(saved.log)?saved.log:[]};
+  // Beri kuota lima aksi saat pertama kali membuka versi upgrade.
+  if(saved.gameVersion!==2){
+   loaded.actions=ACTIONS_PER_DAY;
+   loaded.gameVersion=2;
+   loaded.log.unshift({icon:'✨',message:'Update baru: sekarang tersedia 5 aksi setiap hari.',day:loaded.day});
   }
+  loaded.actions=Math.max(0,Math.min(ACTIONS_PER_DAY,Number(loaded.actions)||0));
+  if(!genderLabels[loaded.gender])loaded.gender='male';
+  if(!loaded.avatar)loaded.avatar=avatarSets[loaded.gender][0];
+  return loaded;
+ }catch(e){return {...defaults,log:[]}}
 }
-
-function saveGame() {
-  try {
-    localStorage.setItem(
-      SAVE_KEY,
-      JSON.stringify(game)
-    );
-  } catch(e) {
-    console.warn('Tidak bisa menyimpan permainan.');
-  }
+let game=loadGame();
+function saveGame(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(game))}catch(e){console.warn('Penyimpanan tidak tersedia',e)}}
+function clamp(n){return Math.max(0,Math.min(100,Math.round(n)))}
+function moneyText(n){return 'Rp '+Math.max(0,Math.floor(n)).toLocaleString('id-ID')}
+function careerName(){if(game.xp>=180)return '🏆 Profesional sukses';if(game.xp>=100)return '💻 Karyawan senior';if(game.xp>=40)return '🧑‍💻 Karyawan junior';if(game.xp>0)return '🛠️ Pekerja paruh waktu';return '🌱 Pencari kerja'}
+function addLog(icon,message){game.log.unshift({icon,message,day:game.day});game.log=game.log.slice(0,25);renderLog()}
+function renderLog(){const target=$('log');target.replaceChildren();if(!game.log.length){target.textContent='Belum ada aktivitas.';return}game.log.forEach(entry=>{const row=document.createElement('div');row.className='log-entry';const icon=document.createElement('span');icon.className='log-icon';icon.textContent=entry.icon;const wrap=document.createElement('span');const day=document.createElement('small');day.textContent='HARI '+entry.day;const msg=document.createElement('span');msg.textContent=entry.message;wrap.append(day,msg);row.append(icon,wrap);target.append(row)})}
+function afford(action){const costs={study:25000,social:20000,eat:15000,rest:10000};return game.money>=(costs[action]||0)}
+let selectedAvatar='';
+let profileEditing=false;
+function renderAvatarChoices(preferred){
+ const gender=$('characterGender').value;
+ const choices=avatarSets[gender]||avatarSets.other;
+ selectedAvatar=choices.includes(preferred)?preferred:choices[0];
+ const grid=$('avatarChoices');grid.replaceChildren();
+ choices.forEach(emoji=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='avatar-choice'+(emoji===selectedAvatar?' selected':'');
+  button.textContent=emoji;
+  button.setAttribute('aria-label','Pilih avatar '+emoji);
+  button.setAttribute('aria-pressed',String(emoji===selectedAvatar));
+  button.addEventListener('click',()=>{selectedAvatar=emoji;renderAvatarChoices(emoji)});
+  grid.append(button);
+ });
 }
-
-function clamp(value) {
-  return Math.max(0,Math.min(100,Math.round(value)));
+function openCharacterSetup(editing=true){
+ profileEditing=editing;
+ $('setupTitle').textContent=editing?'Sesuaikan Karakter':'Buat Karaktermu';
+ $('setupDescription').textContent=editing?'Ubah nama, gender, atau avatar kapan saja. Progres kehidupanmu tidak akan dihapus.':'Tentukan nama, gender, dan avatar. Inilah awal perjalanan hidup virtualmu.';
+ $('characterNameInput').value=editing?game.name:'';
+ $('characterGender').value=game.gender||'male';
+ $('setupError').textContent='';
+ renderAvatarChoices(editing?game.avatar:null);
+ $('saveCharacterBtn').textContent=editing?'SIMPAN PERUBAHAN':'MULAI PERJALANAN';
+ $('setupBg').hidden=false;
 }
-
-function moneyText(value) {
-  return 'Rp ' + Math.max(0,value).toLocaleString('id-ID');
+function saveCharacter(){
+ const name=$('characterNameInput').value.trim().replace(/\s+/g,' ').slice(0,18);
+ if(!name){$('setupError').textContent='Masukkan nama karakter terlebih dahulu.';$('characterNameInput').focus();return}
+ game.name=name;
+ game.gender=$('characterGender').value;
+ game.avatar=selectedAvatar||avatarSets[game.gender][0];
+ game.profileCreated=true;
+ $('setupBg').hidden=true;
+ if(!profileEditing)addLog('🌱','Perjalanan hidup '+game.name+' dimulai!');
+ saveGame();render();
 }
-
-// ==================================
-// 2. MUSIK KLASIK ORISINAL
-// ==================================
-
-let audio = null;
-let master = null;
-let musicTimer = null;
-let musicEnabled = false;
-let musicStep = 0;
-
-const melody = [
-  523.25,659.25,783.99,659.25,
-  587.33,698.46,880,698.46,
-  659.25,783.99,987.77,783.99,
-  698.46,880,1046.50,880,
-  783.99,698.46,659.25,587.33,
-  523.25,587.33,659.25,523.25
-];
-
-const bass = [
-  130.81,174.61,196,146.83,
-  130.81,196,174.61,196
-];
-
-function setupAudio() {
-  if(audio) return true;
-
-  const AudioClass =
-    window.AudioContext ||
-    window.webkitAudioContext;
-
-  if(!AudioClass) return false;
-
-  audio = new AudioClass();
-
-  master = audio.createGain();
-  master.gain.value = 0.23;
-  master.connect(audio.destination);
-
-  return true;
-}
-
-function pianoNote(freq,duration=.34,volume=.1,start) {
-  if(!audio || !master) return;
-
-  const time = start ?? audio.currentTime;
-
-  const envelope = audio.createGain();
-
-  envelope.gain.setValueAtTime(.0001,time);
-
-  envelope.gain.exponentialRampToValueAtTime(
-    Math.max(.001,volume),
-    time+.018
-  );
-
-  envelope.gain.exponentialRampToValueAtTime(
-    .0001,
-    time+duration
-  );
-
-  envelope.connect(master);
-
-  const oscillator = audio.createOscillator();
-  oscillator.type = 'triangle';
-  oscillator.frequency.setValueAtTime(freq,time);
-  oscillator.connect(envelope);
-  oscillator.start(time);
-  oscillator.stop(time+duration+.03);
-
-  const overtone = audio.createOscillator();
-  const overtoneGain = audio.createGain();
-
-  overtone.type = 'sine';
-  overtone.frequency.setValueAtTime(freq*2,time);
-  overtoneGain.gain.value = .17;
-
-  overtone.connect(overtoneGain);
-  overtoneGain.connect(envelope);
-
-  overtone.start(time);
-  overtone.stop(time+duration+.03);
-}
-
-function playMusic() {
-  if(!musicEnabled || !audio) return;
-
-  const now = audio.currentTime;
-
-  const note = melody[musicStep % melody.length];
-
-  pianoNote(note,.31,.075,now);
-
-  if(musicStep % 3 === 0) {
-    const n = bass[
-      Math.floor(musicStep/3) % bass.length
-    ];
-
-    pianoNote(n,.82,.10,now);
-  }
-
-  if(musicStep % 3 === 2) {
-    pianoNote(note*1.25,.24,.025,now);
-  }
-
-  musicStep++;
-}
-
-async function toggleMusic() {
-  const btn = $('musicBtn');
-
-  if(musicEnabled) {
-    musicEnabled = false;
-
-    clearInterval(musicTimer);
-    musicTimer = null;
-
-    master.gain.setTargetAtTime(
-      0,
-      audio.currentTime,
-      .05
-    );
-
-    btn.textContent = '♫ MUSIK OFF';
-    btn.classList.remove('active');
-    btn.setAttribute('aria-pressed','false');
-
-    return;
-  }
-
-  if(!setupAudio()) {
-    alert('Browser tidak mendukung audio.');
-    return;
-  }
-
-  try {
-    await audio.resume();
-
-    master.gain.setTargetAtTime(
-      .23,
-      audio.currentTime,
-      .08
-    );
-
-    musicEnabled = true;
-    musicStep = 0;
-
-    btn.textContent = '♫ MUSIK ON';
-    btn.classList.add('active');
-    btn.setAttribute('aria-pressed','true');
-
-    playMusic();
-
-    musicTimer = setInterval(playMusic,390);
-
-  } catch(e) {
-    alert('Musik belum bisa diputar. Coba lagi.');
-  }
-}
-
-function effect(kind) {
-  if(!musicEnabled || !audio) return;
-
-  const sounds = {
-    action:[659.25,783.99],
-    work:[392,523.25,659.25],
-    sleep:[523.25,392,329.63],
-    reward:[659.25,783.99,1046.5]
-  };
-
-  const notes = sounds[kind] || sounds.action;
-  const now = audio.currentTime;
-
-  notes.forEach((note,i) => {
-    pianoNote(note,.19,.055,now+i*.075);
-  });
-}
-
-document.addEventListener('visibilitychange',() => {
-  if(!audio || !musicEnabled) return;
-
-  if(document.hidden) {
-    clearInterval(musicTimer);
-    musicTimer = null;
-
-    master.gain.setTargetAtTime(
-      0,audio.currentTime,.05
-    );
-
-  } else {
-    master.gain.setTargetAtTime(
-      .23,audio.currentTime,.08
-    );
-
-    playMusic();
-    musicTimer = setInterval(playMusic,390);
-  }
-});
-
-// ==================================
-// 3. CATATAN DAN STATUS
-// ==================================
-
-function addLog(icon,message) {
-  game.log.unshift({
-    icon,
-    message,
-    day:game.day
-  });
-
-  game.log = game.log.slice(0,14);
-
-  renderLog();
-}
-
-function renderLog() {
-  const target = $('log');
-  target.replaceChildren();
-
-  if(!game.log.length) {
-    target.textContent = 'Belum ada aktivitas.';
-    return;
-  }
-
-  game.log.forEach(entry => {
-    const row = document.createElement('div');
-    row.className = 'log-entry';
-
-    const icon = document.createElement('span');
-    icon.className = 'log-icon';
-    icon.textContent = entry.icon;
-
-    const text = document.createElement('span');
-
-    const dayText = document.createElement('small');
-    dayText.textContent = 'HARI ' + entry.day;
-    dayText.style.display = 'block';
-    dayText.style.color = '#8699ad';
-
-    const message = document.createElement('span');
-    message.textContent = entry.message;
-
-    text.append(dayText,message);
-    row.append(icon,text);
-
-    target.appendChild(row);
-  });
-}
-
-function careerName() {
-  if(game.xp >= 180) return '🏆 Profesional sukses';
-  if(game.xp >= 100) return '💻 Karyawan senior';
-  if(game.xp >= 40) return '🧑‍💻 Karyawan junior';
-  if(game.xp > 0) return '🛠️ Pekerja paruh waktu';
-
-  return '🌱 Pencari kerja';
-}
-
-// ==================================
-// 4. TAMPILAN GAME
-// ==================================
-
-function render() {
-  $('playerName').textContent = game.name;
-  $('job').textContent = careerName();
-
-  $('avatar').textContent =
-    game.age >= 60 ? '🧓🏻' : '🧑🏻';
-
-  $('age').textContent = game.age+' tahun';
-  $('education').textContent = game.education;
-  $('xp').textContent = game.xp+' XP';
-
-  $('money').textContent = moneyText(game.money);
-
-  $('day').textContent =
-    'Hari '+game.day+' · '+
-    days[(game.day-1)%7];
-
-  const stats = [
-    'health','energy','happy',
-    'hunger','intel','fitness'
-  ];
-
-  stats.forEach(key => {
-    $(key+'Value').textContent = game[key];
-    $(key+'Bar').style.width = game[key]+'%';
-  });
-
-  $('pips').replaceChildren();
-
-  for(let i=0;i<2;i++) {
-    const pip = document.createElement('i');
-
-    pip.className =
-      'pip'+(i>=game.actions?' used':'');
-
-    $('pips').appendChild(pip);
-  }
-
-  document.querySelectorAll('[data-action]')
-    .forEach(btn => {
-      btn.disabled =
-        game.actions<=0 ||
-        !game.alive ||
-        !canAfford(btn.dataset.action);
-    });
-
-  $('sleepBtn').disabled = !game.alive;
-
-  renderLog();
-}
-
-// ==================================
-// 5. SISTEM AKTIVITAS
-// ==================================
-
-function canAfford(action) {
-  const costs = {
-    study:25000,
-    social:20000,
-    eat:15000,
-    rest:10000
-  };
-
-  return game.money >= (costs[action] || 0);
-}
-
-function activity(action) {
-  if(!game.alive) return;
-
-  if(game.actions<=0) {
-    showModal(
-      '🌙',
-      'Aksi habis',
-      'Istirahat dan lanjutkan ke hari berikutnya.'
-    );
-    return;
-  }
-
-  if(!canAfford(action)) {
-    showModal(
-      '💸',
-      'Uang belum cukup',
-      'Kamu perlu bekerja dulu.'
-    );
-    return;
-  }
-
-  const specs = {
-    work:{
-      energy:-20,
-      hunger:-10,
-      icon:'💼',
-      message:'Kamu bekerja.'
-    },
-
-    study:{
-      energy:-18,
-      hunger:-10,
-      intel:6,
-      money:-25000,
-      icon:'📚',
-      message:'Kamu belajar hal baru!'
-    },
-
-    social:{
-      energy:-12,
-      hunger:-8,
-      happy:18,
-      money:-20000,
-      icon:'🧋',
-      message:'Kamu bertemu teman!'
-    },
-
-    exercise:{
-      energy:-25,
-      hunger:-15,
-      fitness:7,
-      health:3,
-      happy:4,
-      icon:'🏃',
-      message:'Kamu selesai olahraga!'
-    },
-
-    eat:{
-      energy:8,
-      hunger:30,
-      health:1,
-      money:-15000,
-      icon:'🍜',
-      message:'Kamu menikmati makanan.'
-    },
-
-    rest:{
-      energy:18,
-      happy:12,
-      money:-10000,
-      icon:'🎮',
-      message:'Kamu menikmati waktu santai.'
-    }
-  };
-
-  const s = specs[action];
-
-  if(!s) return;
-
-  game.actions--;
-
-  Object.keys(s).forEach(key => {
-    if([
-      'energy','hunger','intel',
-      'happy','fitness','health'
-    ].includes(key)) {
-      game[key] = clamp(game[key]+s[key]);
-    }
-  });
-
-  if(action==='work') {
-    const wage = 45000 + Math.floor(game.intel*450);
-
-    game.money += wage;
-    game.xp += 10;
-
-    s.message =
-      'Kamu mendapat '+moneyText(wage)+
-      '. Pengalaman kerja +10 XP.';
-  }
-
-  if(typeof s.money==='number') {
-    game.money += s.money;
-  }
-
-  addLog(s.icon,s.message);
-
-  effect(action==='work'?'work':'action');
-
-  checkEducation();
-  checkLife();
-
-  saveGame();
-  render();
-}
-
-// ==================================
-// 6. PENDIDIKAN DAN KARIER
-// ==================================
-
-function checkEducation() {
-  if(game.intel>=50 && game.education==='SMA') {
-    game.education='Diploma';
-
-    addLog(
-      '🎓',
-      'Selamat! Kamu menyelesaikan pendidikan Diploma.'
-    );
-  }
-
-  if(game.intel>=80 && game.education==='Diploma') {
-    game.education='Sarjana';
-
-    addLog(
-      '🎓',
-      'Keren! Kamu meraih gelar Sarjana.'
-    );
-  }
-}
-
-// ==================================
-// 7. SISTEM HARI DAN USIA
-// ==================================
-
-function sleep() {
-  if(!game.alive) return;
-
-  const unused = game.actions;
-
-  game.actions = 2;
-  game.day++;
-
-  game.energy = clamp(game.energy+48);
-  game.hunger = clamp(game.hunger-13);
-  game.happy = clamp(game.happy-2);
-
-  if(game.hunger<25) {
-    game.health = clamp(game.health-9);
-
-    addLog(
-      '🥀',
-      'Kamu tidur dalam keadaan lapar. Kesehatan menurun!'
-    );
-
-  } else if(game.energy>65 && game.hunger>45) {
-    game.health = clamp(game.health+2);
-  }
-
-  if((game.day-1)%30===0) {
-    game.age++;
-
-    addLog(
-      '🎂',
-      'Selamat ulang tahun! Sekarang umurmu '+
-      game.age+' tahun.'
-    );
-  }
-
-  addLog(
-    '🌙',
-    'Hari selesai. Kamu tidur dan memulihkan energi.'+
-    (unused?' Ada '+unused+' aksi tidak digunakan.':'')
-  );
-
-  effect('sleep');
-  dailyEvent();
-  checkLife();
-
-  saveGame();
-  render();
-}
-
-function dailyEvent() {
-  const events = [
-    () => {
-      game.money += 25000;
-      addLog('🎁','Kamu mendapat hadiah Rp25.000.');
-    },
-
-    () => {
-      game.happy = clamp(game.happy+8);
-      addLog('🌤️','Cuaca cerah membuatmu bahagia.');
-    },
-
-    () => {
-      game.money = Math.max(0,game.money-15000);
-      addLog('🧾','Kamu membayar tagihan Rp15.000.');
-    },
-
-    () => {
-      game.energy = clamp(game.energy+8);
-      addLog('☕','Kopi pagi menambah semangat.');
-    },
-
-    () => {
-      game.intel = clamp(game.intel+2);
-      addLog('💡','Kamu mendapat ide baru.');
-      checkEducation();
-    }
-  ];
-
-  if(Math.random()<.38) {
-    events[
-      Math.floor(Math.random()*events.length)
-    ]();
-  }
-}
-
-// ==================================
-// 8. KONDISI GAME OVER
-// ==================================
-
-function checkLife() {
-  if(game.health<=0) {
-    game.alive = false;
-
-    showModal(
-      '💔',
-      'PERJALANAN BERAKHIR',
-      'Kesehatanmu mencapai nol. Mulai kehidupan baru untuk mencoba strategi berbeda.',
-      newLife
-    );
-  }
-}
-
-function newLife() {
-  game = {...defaults,log:[]};
-
-  addLog(
-    '🌱',
-    'Kehidupan baru dimulai!'
-  );
-
-  saveGame();
-  render();
-}
-
-// ==================================
-// 9. MODAL
-// ==================================
-
-let modalCallback = null;
-
-function showModal(icon,title,message,callback) {
-  $('modalIcon').textContent = icon;
-  $('modalTitle').textContent = title;
-  $('modalText').textContent = message;
-
-  $('modalBg').hidden = false;
-
-  modalCallback = callback || null;
-}
-
-function hideModal() {
-  $('modalBg').hidden = true;
-
-  const callback = modalCallback;
-  modalCallback = null;
-
-  if(callback) callback();
-}
-
-// ==================================
-// 10. BAGIKAN GAME
-// ==================================
-
-async function shareGame() {
-  const data = {
-    title:'LIFE.SIM',
-    text:'Ayo main Life Simulator!',
-    url:location.href
-  };
-
-  try {
-    if(navigator.share) {
-      await navigator.share(data);
-
-    } else if(
-      navigator.clipboard &&
-      window.isSecureContext
-    ) {
-      await navigator.clipboard.writeText(
-        location.href
-      );
-
-      showModal(
-        '🔗',
-        'LINK DISALIN!',
-        'Kirim link game ini ke temanmu.'
-      );
-
-    } else {
-      showModal(
-        '🔗',
-        'BAGIKAN GAME',
-        'Salin alamat game dari browser dan kirim ke teman.'
-      );
-    }
-
-  } catch(error) {
-    if(error.name!=='AbortError') {
-      showModal(
-        '🔗',
-        'BAGIKAN GAME',
-        'Salin alamat game dari browser dan kirim ke teman.'
-      );
-    }
-  }
-}
-
-// ==================================
-// 11. TOMBOL PERMAINAN
-// ==================================
-
-document.querySelectorAll('[data-action]')
-  .forEach(btn => {
-    btn.addEventListener('click',() => {
-      activity(btn.dataset.action);
-    });
-  });
-
-$('sleepBtn').addEventListener('click',sleep);
-
-$('shareBtn').addEventListener(
-  'click',
-  shareGame
-);
-
-$('musicBtn').addEventListener(
-  'click',
-  toggleMusic
-);
-
-$('modalButton').addEventListener(
-  'click',
-  hideModal
-);
-
-// ==================================
-// 12. MULAI GAME
-// ==================================
-
-if(!game.log.length) {
-  addLog(
-    '🌱',
-    'Selamat datang! Ini hari pertama hidupmu.'
-  );
-}
-
-saveGame();
-render();
-
+$('characterGender').addEventListener('change',()=>renderAvatarChoices());
+$('saveCharacterBtn').addEventListener('click',saveCharacter);
+$('characterBtn').addEventListener('click',()=>openCharacterSetup(true));
+
+function render(){ $('playerName').textContent=game.name;$('job').textContent=careerName();$('avatar').textContent=game.avatar||avatarSets[game.gender||'male'][0];$('gender').textContent=genderLabels[game.gender]||genderLabels.male;$('age').textContent=game.age+' tahun';$('education').textContent=game.education;$('xp').textContent=game.xp+' XP';$('money').textContent=moneyText(game.money);$('day').textContent='Hari '+game.day+' · '+days[(game.day-1)%7];$('actionText').textContent=game.actions+' aksi tersisa';
+ ['health','energy','happy','hunger','intel','fitness'].forEach(k=>{$(k+'Value').textContent=game[k];$(k+'Bar').style.width=game[k]+'%' });
+ const pips=$('pips');pips.replaceChildren();for(let i=0;i<ACTIONS_PER_DAY;i++){const p=document.createElement('i');p.className='pip'+(i>=game.actions?' used':'');pips.append(p)}
+ document.querySelectorAll('[data-action]').forEach(b=>b.disabled=!game.alive||game.actions<=0||!afford(b.dataset.action));$('sleepBtn').disabled=!game.alive;
+ renderHouse();renderFamily();renderLog();}
+function renderHouse(){const h=houses[Math.min(game.houseLevel,houses.length-1)];$('houseEmoji').textContent=h.emoji;$('houseName').textContent=h.name;$('houseDesc').textContent=h.desc;$('houseValue').textContent=game.houseLevel===0?'Belum memiliki rumah sendiri.':'Biaya perawatan: '+moneyText(h.upkeep)+' / 30 hari';const next=houses[game.houseLevel+1];$('houseProgress').style.width=(game.houseLevel/(houses.length-1)*100)+'%';if(next){$('nextHouseText').textContent='Target berikutnya: '+next.name+' — '+moneyText(next.price);$('houseBtn').textContent='🏠 BELI / UPGRADE · '+moneyText(next.price);$('houseBtn').disabled=!game.alive||game.money<next.price||game.actions<=0}else{$('nextHouseText').textContent='Kamu sudah memiliki rumah terbaik!';$('houseBtn').textContent='🏆 RUMAH MAKSIMAL';$('houseBtn').disabled=true}}
+function renderFamily(){const has=!!game.partnerName;$('partnerEmoji').textContent=game.children>0?'👨‍👩‍👧':game.married?'💑':has?'💞':'💗';$('relationshipStatus').textContent=game.married?'STATUS: MENIKAH':has?'STATUS: MEMILIKI PASANGAN':'STATUS: LAJANG';$('partnerName').textContent=has?game.partnerName:'Belum memiliki pasangan';$('familyDescription').textContent=game.married?'Kamu membangun kehidupan bersama pasangan.':has?'Rawat hubungan dan bangun kepercayaan.':'Bangun hubungan saat kamu siap.';$('loveValue').textContent=game.love+' / 100';$('childValue').textContent=game.children+' anak';$('loveProgress').style.width=game.love+'%';$('meetBtn').disabled=!game.alive||game.actions<=0||has||game.money<30000;$('dateBtn').disabled=!game.alive||game.actions<=0||!has||game.married||game.money<50000;$('proposeBtn').disabled=!game.alive||game.actions<=0||!has||game.married||game.love<80||game.age<20||game.money<250000;$('familyTimeBtn').disabled=!game.alive||game.actions<=0||!game.married||game.money<25000;$('childBtn').disabled=!game.alive||game.actions<=0||!game.married||game.children>=3||game.age<21||game.money<1000000;$('proposeBtn').textContent=game.married?'💍 SUDAH MENIKAH':game.love>=80?'💍 MELAMAR':'💍 MELAMAR (80%)';$('childBtn').textContent=game.children>=3?'👨‍👩‍👧‍👦 KELUARGA LENGKAP':'🍼 MEMILIKI ANAK · Rp1.000.000'}
+
+// Audio: melodi piano orisinal melalui Web Audio, tanpa file musik eksternal.
+let audio=null,master=null,musicTimer=null,musicOn=false,musicStep=0;
+const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,659.25,783.99,987.77,783.99,698.46,880,1046.5,880,783.99,698.46,659.25,587.33,523.25,587.33,659.25,523.25];
+const bass=[130.81,174.61,196,146.83,130.81,196,174.61,196];
+function setupAudio(){if(audio)return true;const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;audio=new C();master=audio.createGain();master.gain.value=.2;master.connect(audio.destination);return true}
+function note(freq,duration=.32,volume=.07,start){if(!audio||!master)return;const t=start??audio.currentTime;const env=audio.createGain();env.gain.setValueAtTime(.0001,t);env.gain.exponentialRampToValueAtTime(Math.max(.001,volume),t+.02);env.gain.exponentialRampToValueAtTime(.0001,t+duration);env.connect(master);const osc=audio.createOscillator();osc.type='triangle';osc.frequency.setValueAtTime(freq,t);osc.connect(env);osc.start(t);osc.stop(t+duration+.03);const overtone=audio.createOscillator(),og=audio.createGain();overtone.type='sine';overtone.frequency.setValueAtTime(freq*2,t);og.gain.value=.13;overtone.connect(og);og.connect(env);overtone.start(t);overtone.stop(t+duration+.03)}
+function playMusic(){if(!musicOn||!audio)return;const t=audio.currentTime;const n=melody[musicStep%melody.length];note(n,.3,.065,t);if(musicStep%3===0)note(bass[Math.floor(musicStep/3)%bass.length],.78,.08,t);musicStep++}
+async function toggleMusic(){const btn=$('musicBtn');if(musicOn){musicOn=false;clearInterval(musicTimer);musicTimer=null;master.gain.setTargetAtTime(0,audio.currentTime,.06);btn.textContent='♫ MUSIK OFF';btn.classList.remove('active');btn.setAttribute('aria-pressed','false');return}if(!setupAudio()){showModal('🔇','Audio tidak tersedia','Browser ini tidak mendukung Web Audio.');return}try{await audio.resume();master.gain.setTargetAtTime(.2,audio.currentTime,.08);musicOn=true;musicStep=0;btn.textContent='♫ MUSIK ON';btn.classList.add('active');btn.setAttribute('aria-pressed','true');playMusic();musicTimer=setInterval(playMusic,390)}catch(e){showModal('🔇','Musik belum aktif','Sentuh tombol musik sekali lagi.')}}
+function effect(kind){if(!musicOn||!audio)return;const sets={action:[659.25,783.99],work:[392,523.25,659.25],sleep:[523.25,392,329.63],reward:[659.25,783.99,1046.5],love:[523.25,659.25,783.99]};const t=audio.currentTime;(sets[kind]||sets.action).forEach((n,i)=>note(n,.18,.05,t+i*.075))}
+document.addEventListener('visibilitychange',()=>{if(!audio||!musicOn)return;if(document.hidden){clearInterval(musicTimer);musicTimer=null;master.gain.setTargetAtTime(0,audio.currentTime,.05)}else{master.gain.setTargetAtTime(.2,audio.currentTime,.08);playMusic();musicTimer=setInterval(playMusic,390)}});
+
+function showModal(icon,title,message,callback){$('modalIcon').textContent=icon;$('modalTitle').textContent=title;$('modalText').textContent=message;$('modalBg').hidden=false;modalCallback=callback||null}let modalCallback=null;function closeModal(){ $('modalBg').hidden=true;const cb=modalCallback;modalCallback=null;if(cb)cb() }
+function spendAction(){if(!game.alive)return false;if(game.actions<=0){showModal('🌙','Aksi habis','Tidur untuk memulai hari berikutnya.');return false}game.actions--;return true}
+function checkEducation(){if(game.intel>=50&&game.education==='SMA'){game.education='Diploma';addLog('🎓','Selamat! Kamu menyelesaikan pendidikan Diploma.')}if(game.intel>=80&&game.education==='Diploma'){game.education='Sarjana';addLog('🎓','Keren! Kamu meraih gelar Sarjana.')}}
+function checkLife(){if(game.health<=0){game.alive=false;saveGame();showModal('💔','PERJALANAN BERAKHIR','Kesehatanmu mencapai nol. Mulai kehidupan baru untuk mencoba lagi.',newLife)}}
+function newLife(){const identity={name:game.name,gender:game.gender,avatar:game.avatar,profileCreated:true};game={...defaults,...identity,actions:ACTIONS_PER_DAY,log:[]};addLog('🌱','Kehidupan baru dimulai!');saveGame();render()}
+function activity(action){if(!game.alive)return;if(game.actions<=0){showModal('🌙','Aksi habis','Istirahat dan lanjutkan ke hari berikutnya.');return}if(!afford(action)){showModal('💸','Uang belum cukup','Kamu perlu bekerja dulu untuk mendapatkan uang.');return}
+ const spec={work:{energy:-20,hunger:-10,icon:'💼',message:'Kamu bekerja.'},study:{energy:-18,hunger:-10,intel:6,money:-25000,icon:'📚',message:'Kamu belajar hal baru!'},social:{energy:-12,hunger:-8,happy:18,money:-20000,icon:'🧋',message:'Kamu bertemu teman!'},exercise:{energy:-25,hunger:-15,fitness:7,health:3,happy:4,icon:'🏃',message:'Kamu selesai olahraga!'},eat:{energy:8,hunger:30,health:1,money:-15000,icon:'🍜',message:'Kamu menikmati makanan.'},rest:{energy:18,happy:12,money:-10000,icon:'🎮',message:'Kamu menikmati waktu santai.'}}[action];if(!spec)return;game.actions--;['energy','hunger','intel','happy','fitness','health'].forEach(k=>{if(typeof spec[k]==='number')game[k]=clamp(game[k]+spec[k])});if(action==='work'){const wage=45000+Math.floor(game.intel*450);game.money+=wage;game.xp+=10;spec.message='Kamu mendapat '+moneyText(wage)+'. Pengalaman kerja +10 XP.'}if(typeof spec.money==='number')game.money+=spec.money;addLog(spec.icon,spec.message);effect(action==='work'?'work':'action');checkEducation();checkLife();saveGame();render()}
+function buyHouse(){if(!game.alive||game.actions<=0)return;const next=houses[game.houseLevel+1];if(!next)return;if(game.money<next.price){showModal('💰','Tabungan belum cukup','Kamu membutuhkan '+moneyText(next.price)+' untuk membeli '+next.name+'.');return}if(!spendAction())return;game.money-=next.price;game.houseLevel++;addLog('🏡','Kamu berhasil membeli '+next.name+'!');effect('reward');saveGame();render();showModal('🏡','Rumah baru!','Selamat! Sekarang kamu tinggal di '+next.name+'.')}
+function meetPartner(){if(game.partnerName)return;if(game.money<30000){showModal('💸','Uang belum cukup','Kamu membutuhkan Rp30.000 untuk berkenalan.');return}if(!spendAction())return;const names=game.gender==='male'?['Maya','Dina','Nadia','Alya','Sasha']:game.gender==='female'?['Raka','Arif','Niko','Bima','Dimas']:['Maya','Dina','Raka','Arif','Sasha','Niko'];game.money-=30000;game.partnerName=names[Math.floor(Math.random()*names.length)];game.partnerGender=game.gender==='male'?'female':game.gender==='female'?'male':'other';game.love=20;game.happy=clamp(game.happy+8);addLog('👋','Kamu berkenalan dengan '+game.partnerName+'. Mungkin ini awal hubungan baru!');effect('love');saveGame();render()}
+function datePartner(){if(!game.partnerName||game.married||!spendAction())return;if(game.money<50000)return;game.money-=50000;game.love=clamp(game.love+25);game.happy=clamp(game.happy+12);addLog('🌹','Kamu pergi berkencan dengan '+game.partnerName+'. Kedekatan meningkat.');effect('love');saveGame();render();if(game.love>=80&&!game.married)showModal('💕','Hubungan semakin dekat','Kedekatan kalian sudah cukup untuk mempertimbangkan lamaran. Pastikan usia minimal 20 tahun dan siapkan Rp250.000.')}
+function propose(){if(!game.partnerName||game.married||game.love<80||game.age<20||game.money<250000)return;if(!spendAction())return;game.money-=250000;game.married=true;game.love=100;game.happy=clamp(game.happy+20);addLog('💍','Kamu menikah dengan '+game.partnerName+'! Babak baru kehidupan dimulai.');effect('reward');saveGame();render();showModal('💍','Selamat menikah!','Kamu dan '+game.partnerName+' resmi membangun keluarga bersama.')}
+function familyTime(){if(!game.married)return;if(game.money<25000){showModal('💸','Uang belum cukup','Kamu membutuhkan Rp25.000 untuk aktivitas keluarga.');return}if(!spendAction())return;game.money-=25000;game.love=clamp(game.love+5);game.happy=clamp(game.happy+15);addLog('🏡','Kamu menghabiskan waktu berkualitas bersama keluarga.');effect('love');saveGame();render()}
+function haveChild(){if(!game.married||game.children>=3||game.age<21)return;if(game.money<1000000){showModal('💸','Tabungan belum cukup','Kamu membutuhkan Rp1.000.000 untuk menambah anggota keluarga.');return}if(!spendAction())return;game.money-=1000000;game.children++;game.happy=clamp(game.happy+20);addLog('🍼','Keluargamu bertambah! Kamu kini memiliki '+game.children+' anak.');effect('reward');saveGame();render();showModal('🍼','Anggota keluarga baru!','Selamat atas hadirnya anggota keluarga baru. Rawat keluarga dan atur keuangan dengan baik.')}
+function sleep(){if(!game.alive)return;game.actions=ACTIONS_PER_DAY;game.day++;const h=houses[game.houseLevel];game.energy=clamp(game.energy+48+h.bonus);game.hunger=clamp(game.hunger-13);game.happy=clamp(game.happy-2);if(game.hunger<25){game.health=clamp(game.health-9);addLog('🥀','Kamu tidur dalam keadaan lapar. Kesehatan menurun!')}else if(game.energy>65&&game.hunger>45){game.health=clamp(game.health+2)}if((game.day-1)%30===0){game.age++;if(game.houseLevel>0){if(game.money>=h.upkeep){game.money-=h.upkeep;addLog('🧾','Biaya perawatan '+h.name+' dibayar: '+moneyText(h.upkeep)+'.')}else{game.health=clamp(game.health-3);addLog('⚠️','Uang perawatan rumah tidak cukup. Kamu harus mengatur keuangan.')}}addLog('🎂','Selamat ulang tahun! Sekarang umurmu '+game.age+' tahun.')}addLog('🌙','Hari selesai. Kamu tidur dan memulihkan energi.');effect('sleep');dailyEvent();checkLife();saveGame();render()}
+function dailyEvent(){if(Math.random()>.38)return;const events=[()=>{game.money+=25000;addLog('🎁','Kamu mendapat hadiah Rp25.000.')},()=>{game.happy=clamp(game.happy+8);addLog('🌤️','Cuaca cerah membuatmu bahagia.')},()=>{game.money=Math.max(0,game.money-15000);addLog('🧾','Kamu membayar tagihan Rp15.000.')},()=>{game.energy=clamp(game.energy+8);addLog('☕','Kopi pagi menambah semangat.')},()=>{game.intel=clamp(game.intel+2);addLog('💡','Kamu mendapat ide baru.');checkEducation()}];events[Math.floor(Math.random()*events.length)]()}
+async function shareGame(){const data={title:'LIFE.SIM — Home & Family',text:'Ayo main Life Simulator! Bangun karier, beli rumah, dan bentuk keluarga.',url:location.href};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(location.href);showModal('🔗','LINK DISALIN!','Kirim link game ini ke temanmu.')}else{showModal('🔗','BAGIKAN GAME','Salin alamat game dari browser dan kirim ke teman.')}}catch(e){if(e.name!=='AbortError')showModal('🔗','BAGIKAN GAME','Salin alamat game dari browser dan kirim ke teman.')}}
+
+document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>activity(b.dataset.action)));
+$('sleepBtn').addEventListener('click',sleep);$('houseBtn').addEventListener('click',buyHouse);$('meetBtn').addEventListener('click',meetPartner);$('dateBtn').addEventListener('click',datePartner);$('proposeBtn').addEventListener('click',propose);$('familyTimeBtn').addEventListener('click',familyTime);$('childBtn').addEventListener('click',haveChild);$('musicBtn').addEventListener('click',toggleMusic);$('shareBtn').addEventListener('click',shareGame);$('shareTop').addEventListener('click',shareGame);$('modalButton').addEventListener('click',closeModal);
+if(!game.log.length)addLog('🌱','Selamat datang! Mulai bangun kehidupan dan masa depanmu.');
+// Validasi save lama agar fitur baru tetap kompatibel.
+game.houseLevel=Math.max(0,Math.min(houses.length-1,Number(game.houseLevel)||0));game.love=clamp(Number(game.love)||0);game.children=Math.max(0,Math.min(3,Number(game.children)||0));game.actions=Math.max(0,Math.min(ACTIONS_PER_DAY,Number(game.actions)||0));if(!genderLabels[game.gender])game.gender='male';if(!avatarSets[game.gender].includes(game.avatar))game.avatar=avatarSets[game.gender][0];
+saveGame();render();if(!game.profileCreated)openCharacterSetup(false);
 })();
 </script>
-
 </body>
 </html>
